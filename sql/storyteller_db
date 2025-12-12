@@ -1,0 +1,50 @@
+
+-- CREAR BASE DE DATOS
+
+CREATE DATABASE IF NOT EXISTS `storyteller_db`
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE `storyteller_db`;
+
+
+-- TABLA: users
+
+
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE IF NOT EXISTS `tales` (
+  `id` int (11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `author` int(11) NOT NULL,
+  `steps` int(11) NOT NULL DEFAULT 5,
+  `current_step` int(11) NOT NULL DEFAULT 1,
+  `theme` varchar(255) NOT NULL,
+  `keyword` varchar(255),
+  `createdAt` timestamp NOT NULL DEFAULT current_timestamp,
+  `finishedAt` timestamp NULL,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`author`) REFERENCES `users`(`id`)
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS collaborations (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `tale_id` INT(11) NOT NULL,
+  `author` INT(11) NOT NULL,
+  `fragment` TEXT NOT NULL,
+  `step_number` INT(11) NOT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`tale_id`) REFERENCES `tales`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`author`) REFERENCES `users`(`id`) ON DELETE CASCADE
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
